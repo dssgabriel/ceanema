@@ -15,6 +15,22 @@ The two monochrome variants work for black-and-white printing.
 The default logo is a 1 cm square.
 Set either `width` or `height` to resize it proportionally.
 
+## Decorative patterns
+
+Use `cea-pattern` to fill a rectangular strip with cubes, lines or corners.
+Set `width` and `height` to change the area covered.
+Set `size` to change the horizontal spacing between repeats, scaling the artwork with it.
+For cubes, both functions use the full cube width and default to `36pt`.
+
+The gaps are transparent.
+The last example puts white corners on a blue background by wrapping the pattern in a filled block.
+
+```typst
+{{#include ../examples/patterns.typ}}
+```
+
+![Red cubes, blue angular lines and white corners on blue](generated/patterns-1.svg)
+
 ## Cube patterns
 
 Use `cube-pattern` to draw the same staggered cubes as the slide decorations.
@@ -56,5 +72,5 @@ The palette also exposes `text` (gray), `primary` (red), `secondary`
 (yellow), `complementary-dark` (dark blue) and `complementary-light`
 (light blue). Override `primary` with [theme configuration](configuration.md)
 to change headings, list markers and decorative cubes. The CEA logo
-keeps its original colors. Standalone cube patterns use their own
+keeps its original colors. Standalone patterns use their own
 `color` argument.

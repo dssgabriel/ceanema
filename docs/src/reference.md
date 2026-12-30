@@ -83,6 +83,16 @@ cea-logo(variant: "standard", width: auto, height: auto)
 Choose `"standard"`, `"inverted"`, `"monochrome"` or `"monochrome-inverted"`.
 The [logo](graphics.md#cea-logo) defaults to a 1 cm square and keeps its proportions within the specified dimensions.
 
+## cea-pattern
+
+```typst
+cea-pattern(kind, width: 100%, height: 2cm, size: 36pt, color: cea-red)
+```
+
+Fill a rectangle with [repeating artwork](graphics.md#decorative-patterns).
+Choose `"cubes"`, `"lines"` or `"corners"` for `kind`.
+The positive length `size` controls the horizontal distance between repeats.
+
 ## cube-pattern
 
 ```typst

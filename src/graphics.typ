@@ -18,6 +18,8 @@
 // Reference the named shapes directly, without their standalone viewports.
 #let motif(path) = read(path).replace(regex("<svg[^>]*>|</svg>"), "")
 #let cube = motif("../assets/cube.svg")
+#let corner = motif("../assets/corner.svg")
+#let lines = motif("../assets/lines.svg")
 
 // Typst uses a Unicode minus sign, but SVG expects an ASCII hyphen.
 #let svg-number(value) = str(value).replace("−", "-")
@@ -39,6 +41,37 @@
   viewport, color, cube + "<g id=\"cell\" transform=\"scale(1, 0.5988)\"><use href=\"#cube\"/></g>",
   "cell", positions, scale: str(half-width) + " " + str(row-height),
 )
+
+// Horizontal and vertical repeat vectors measured in the CEA artwork.
+#let motifs = (
+  cubes: (cube, "cube", (2, 0), (1, 1.67)),
+  corners: (corner, "corner", (48.34, 0), (0, 39.9)),
+  lines: (lines, "lines", (144, 78.4), (-29.8, 139.2)),
+)
+
+/// Fill a rectangle with a repeating motif. Size is the horizontal pitch.
+#let cea-pattern(kind, width: 100%, height: 2cm, size: 36pt, color: cea-red) = {
+  assert(type(size) == length and size > 0pt, message: "Expected a positive pattern size.")
+  let (shape, id, (dx, dy), (sx, sy)) = motifs.at(kind)
+  block(width: width, height: height, clip: true, breakable: false, layout(area => {
+    let w = area.width / size * dx
+    let h = area.height / size * dx
+    // Each row rises by dy per column. Find the rows crossing the viewport
+    // from their intercepts at x = 0, allowing a motif beyond each edge.
+    let pitch = sy - sx * dy / dx
+    let positions = ()
+    for row in range(calc.floor(-w * dy / dx / pitch) - 1, calc.ceil(h / pitch) + 2) {
+      let start = calc.floor(-row * sx / dx)
+      for col in range(start - 1, start + calc.ceil(w / dx) + 2) {
+        let x = col * dx + row * sx
+        let y = col * dy + row * sy
+        if -sy <= y and y <= h + sy { positions.push((x, y)) }
+      }
+    }
+    let viewport = "viewBox=\"0 0 " + str(w) + " " + str(h) + "\""
+    image(repeat-shape(viewport, color, shape, id, positions), width: area.width, height: area.height)
+  }))
+}
 
 // In cube units the width is 2 and adjacent rows share a sloping edge.
 // Stagger alternate rows by half a cube, centered on the pattern origin.
