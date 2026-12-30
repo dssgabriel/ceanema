@@ -31,8 +31,7 @@ half a cube to the right. The third aligns with the first. Empty cells
 between cubes preserve their spacing. Empty outer rows and columns add
 no padding. An empty pattern draws nothing.
 
-The default `size` of `18pt` draws a cube 36pt wide before the outline.
-The example uses `12pt` for a width of 24pt.
+The example draws cubes 24pt wide before the outline.
 
 ## Palette
 

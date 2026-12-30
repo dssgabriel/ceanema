@@ -6,4 +6,4 @@
   "###..",
   ".####",
   "..###",
-), color: cea-blue.dark, size: 12pt)
+), color: cea-blue.dark, size: 24pt)

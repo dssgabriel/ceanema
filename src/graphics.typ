@@ -85,8 +85,8 @@
 })
 
 /// Draw a staggered grid of cubes. Each # marks a cube and each . a gap.
-/// Size is half the width of one cube, excluding its outline.
-#let cube-pattern(rows, color: cea-red, size: 18pt) = {
+/// Size is the width of one cube, excluding its outline.
+#let cube-pattern(rows, color: cea-red, size: 36pt) = {
   assert(type(rows) == array, message: "Expected an array of pattern strings.")
   assert(type(size) == length and size > 0pt, message: "Expected a positive cube size.")
   for row in rows {
@@ -106,5 +106,5 @@
   let height = calc.max(..ys) + 0.9 * half-width + padding - top
   let bounds = (left, top, width, height).map(svg-number).join(" ")
   let svg = cubes("viewBox=\"" + bounds + "\"", color, positions)
-  image(svg, width: size * (width / half-width))
+  image(svg, width: size * (width / (2 * half-width)))
 }

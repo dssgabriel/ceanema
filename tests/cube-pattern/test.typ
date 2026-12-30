@@ -7,6 +7,6 @@
   dir: ltr,
   spacing: 12pt,
   cube-pattern(("#",)),
-  cube-pattern(("###..", ".####", "..###"), color: cea-blue.dark, size: 12pt),
-  cube-pattern((".#", "", "#."), size: 8pt),
+  cube-pattern(("###..", ".####", "..###"), color: cea-blue.dark, size: 24pt),
+  cube-pattern((".#", "", "#."), size: 16pt),
 )

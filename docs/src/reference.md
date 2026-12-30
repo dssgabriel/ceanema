@@ -86,9 +86,9 @@ The [logo](graphics.md#cea-logo) defaults to a 1 cm square and keeps its proport
 ## cube-pattern
 
 ```typst
-cube-pattern(rows, color: cea-red, size: 18pt)
+cube-pattern(rows, color: cea-red, size: 36pt)
 ```
 
 Supply an array of strings containing `#` and `.`. The positive length
-`size` is half a cube’s width. See the [example](graphics.md)
+`size` is the width of one cube before the outline. See the [example](graphics.md#cube-patterns)
 and [color constants](graphics.md#palette).
