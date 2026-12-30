@@ -23,9 +23,9 @@
   let index = info.at("corresponding-author-idx", default: auto)
   if index == auto {
     index = if people.len() > 0 { 0 }
-  } else {
+  } else if index != none {
     assert(type(index) == int and index >= 0 and index < people.len(),
-      message: "corresponding-author-idx must be a valid zero-based index into the author list.")
+      message: "corresponding-author-idx must be auto, none or a valid zero-based author index.")
   }
   let corresponding-author = if index != none { people.at(index) } else {
     (name: none, affiliations: items(info.institution), email: none)

@@ -61,7 +61,8 @@ Keep reusable plot functions and data separate from presentation content.
 - The default is `"16-9"`. For another screen use a value such as `"4-3"` or `"16-10"` and inspect the covers again.
 - Use `short-title` for a crowded footer and `#short-heading[Compact heading]` on a long slide heading.
 - For multiple authors, use `authors` records with `name`, optional `affiliations` and `email`. A one-item tuple needs a trailing comma, as in `([Grenoble],)`.
-- Confirm the corresponding author. The zero-based `corresponding-author-idx` controls the underlined name, footer and closing contact. It defaults to the first author.
+- Confirm whether to highlight a corresponding author. The zero-based `corresponding-author-idx` defaults to the first author.
+- For equal presenters, set `corresponding-author-idx: none` in `config-info`. No name is underlined or added to the footer. Use shared `institution` and `contact` fields for the closing slide if supplied.
 - Use `extra-logos` in `config-info` for supplied partner artwork on both covers. Keep the theme's CEA logo in place.
 
 ## Choose the slide structure

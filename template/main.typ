@@ -3,7 +3,7 @@
 
 #show: ceanema.with(
   config-info(
-    // The corresponding author index starts at zero and defaults to the first author.
+    // The index starts at zero. Use none for equal presenters or auto for the first author.
     // corresponding-author-idx: 0,
     // Affiliations are automatically annotated accordingly.
     authors: (

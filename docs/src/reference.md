@@ -68,7 +68,9 @@ List top-level sections. The default title follows the selected language.
 end-slide(config: (:), thanks: auto, questions: auto, affiliations: true)
 ```
 
-Show the corresponding author’s contact details. Override either
+Show the corresponding author’s contact details.
+With [`corresponding-author-idx: none`](metadata.md#presenting-together), show the shared `institution` and `contact` instead.
+Override either
 [localized message](configuration.md#language-and-dates) or pass
 `none` to omit it.
 

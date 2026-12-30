@@ -34,8 +34,8 @@ precedence over `author`. An author without an `affiliations` field inherits
 
 ## Corresponding author
 
-`corresponding-author-idx` counts from zero. The first author is the
-default. In this example, `1` selects Lou Petit. The theme underlines Lou’s
+`corresponding-author-idx` counts from zero. The default, `auto`, selects
+the first author. In this example, `1` selects Lou Petit. The theme underlines Lou’s
 name, uses it in the footer and shows Lou’s first affiliation and email on
 the closing slide. If the record has no email, the slide uses `contact`.
 
@@ -44,6 +44,28 @@ the closing slide. If the record has no email, the slide uses `contact`.
 Pass `affiliations: false` to either cover independently to hide the
 affiliations there. This keeps the corresponding author underlined on the
 title slide.
+
+### Presenting together
+
+Set `corresponding-author-idx: none` in `config-info` to give all presenters equal billing.
+The title slide lists everyone with their affiliations and underlines no one.
+The footer keeps the presentation title without adding an author’s name.
+
+```typst
+#show: ceanema.with(config-info(
+  title: [Joint presentation],
+  authors: (
+    (name: [Alex Martin], affiliations: ([Saclay],)),
+    (name: [Lou Petit], affiliations: ([Grenoble],)),
+  ),
+  corresponding-author-idx: none,
+  institution: [Joint research group],
+  contact: link("mailto:team@example.org"),
+))
+```
+
+The closing slide uses the shared `institution` and `contact` fields, if supplied.
+Omit both to leave the contact block empty, even when individual authors have email addresses.
 
 ## Partner logos
 
