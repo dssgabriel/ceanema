@@ -52,7 +52,7 @@
   )
 })
 
-/// Introduce the presentation and underline the corresponding author.
+/// Introduce the presentation and underline the corresponding author, if selected.
 #let title-slide(config: (:), affiliations: true) = touying-slide-wrapper(self => {
   let resolved = utils.merge-dicts(self, config)
   self = page-defaults(self, cover-page(resolved.colors))
@@ -63,7 +63,7 @@
   touying-slide(self: self, config: config, body)
 })
 
-/// Close with the corresponding author's contact details. Exclude this slide from the total by default.
+/// Close with individual or shared contact details. Exclude this slide from the total by default.
 #let end-slide(
   config: (:),
   thanks: auto,
