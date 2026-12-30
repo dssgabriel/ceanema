@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.03 -1.57 2.06 2.5">
+  <g id="cube">
+    <g fill="none" stroke="currentColor" stroke-width="0.03">
+      <path d="m 0,0.9 -1,-0.77 0,-0.9 1,-0.77 1,0.77 0,0.9 -1,0.77 z"/>
+      <path d="m 0,0 0,0.9"/>
+      <path d="m 0,0 1,-0.77"/>
+      <path d="m 0,0 -1,-0.77"/>
+    </g>
+    <path fill="currentColor" d="m 0,0 0,0.9 -1,-0.77 0,-0.9 1,0.77 z"/>
+  </g>
+</svg>

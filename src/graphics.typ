@@ -2,36 +2,30 @@
 
 #let cea-logo = read("../assets/cea-logo.svg", encoding: none)
 
-// Geometry in SVG user units. The rounded vertical scale preserves the
-// original artwork's stroke placement.
-#let half-width = 18
-#let row-height = 1.67 * half-width
-#let cube = "
-<defs>
-  <g id=\"cube\" transform=\"scale(1, 0.5988)\">
-    <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.03\">
-      <path d=\"m 0,0.9 -1,-0.77 0,-0.9 1,-0.77 1,0.77 0,0.9 -1,0.77 z\"/>
-      <path d=\"m 0,0 0,0.9\"/>
-      <path d=\"m 0,0 1,-0.77\"/>
-      <path d=\"m 0,0 -1,-0.77\"/>
-    </g>
-    <path fill=\"currentColor\" d=\"m 0,0 0,0.9 -1,-0.77 0,-0.9 1,0.77 z\"/>
-  </g>
-</defs>"
+// Reference the named shapes directly, without their standalone viewports.
+#let motif(path) = read(path).replace(regex("<svg[^>]*>|</svg>"), "")
+#let cube = motif("../assets/cube.svg")
 
 // Typst uses a Unicode minus sign, but SVG expects an ASCII hyphen.
 #let svg-number(value) = str(value).replace("−", "-")
 
-#let cubes(viewport, color, positions) = {
-  let scale = str(half-width) + " " + str(row-height)
+#let repeat-shape(viewport, color, shape, id, positions, scale: "1") = {
   let cells = positions.map(((x, y)) =>
-    "<use href=\"#cube\" x=\"" + svg-number(x) + "\" y=\"" + svg-number(y) + "\"/>"
+    "<use href=\"#" + id + "\" x=\"" + svg-number(x) + "\" y=\"" + svg-number(y) + "\"/>"
   ).join()
   bytes(
     "<svg xmlns=\"http://www.w3.org/2000/svg\" " + viewport + " color=\"" + color.to-hex() + "\">"
-    + cube + "<g transform=\"scale(" + scale + ")\">" + cells + "</g></svg>"
+    + "<defs>" + shape + "</defs><g transform=\"scale(" + scale + ")\">" + cells + "</g></svg>"
   )
 }
+
+// The rounded vertical scale preserves the original slide decorations.
+#let half-width = 18
+#let row-height = 1.67 * half-width
+#let cubes(viewport, color, positions) = repeat-shape(
+  viewport, color, cube + "<g id=\"cell\" transform=\"scale(1, 0.5988)\"><use href=\"#cube\"/></g>",
+  "cell", positions, scale: str(half-width) + " " + str(row-height),
+)
 
 // In cube units the width is 2 and adjacent rows share a sloping edge.
 // Stagger alternate rows by half a cube, centered on the pattern origin.
