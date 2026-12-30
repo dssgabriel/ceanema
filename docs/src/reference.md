@@ -74,6 +74,15 @@ Override either
 [localized message](configuration.md#language-and-dates) or pass
 `none` to omit it.
 
+## cea-logo
+
+```typst
+cea-logo(variant: "standard", width: auto, height: auto)
+```
+
+Choose `"standard"`, `"inverted"`, `"monochrome"` or `"monochrome-inverted"`.
+The [logo](graphics.md#cea-logo) defaults to a 1 cm square and keeps its proportions within the specified dimensions.
+
 ## cube-pattern
 
 ```typst

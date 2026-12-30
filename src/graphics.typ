@@ -1,6 +1,19 @@
-#import "colors.typ": cea-red
+#import "colors.typ": cea-red, cea-white, cea-black
 
-#let cea-logo = read("../assets/cea-logo.svg", encoding: none)
+#let logo = read("../assets/cea-logo.svg")
+
+/// Draw the CEA logo in one of its fixed color combinations.
+#let cea-logo(variant: "standard", width: auto, height: auto) = {
+  let (background, foreground) = (
+    standard: (cea-red, cea-white),
+    inverted: (cea-white, cea-red),
+    monochrome: (cea-black, cea-white),
+    monochrome-inverted: (cea-white, cea-black),
+  ).at(variant)
+  let svg = logo.replace("#E50019", background.to-hex()).replace("#FFFFFF", foreground.to-hex())
+  if width == auto and height == auto { width = 1cm }
+  image(bytes(svg), width: width, height: height, fit: "contain")
+}
 
 // Reference the named shapes directly, without their standalone viewports.
 #let motif(path) = read(path).replace(regex("<svg[^>]*>|</svg>"), "")

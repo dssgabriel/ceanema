@@ -1,5 +1,20 @@
 # Colors and graphics
 
+## CEA logo
+
+Use `cea-logo` to place the logo independently of the slide layout.
+The standard and inverted logos use CEA red even when you change the theme’s primary color.
+The two monochrome variants work for black-and-white printing.
+
+```typst
+{{#include ../examples/logos.typ}}
+```
+
+![White on red, red on white, white on black and black on white CEA logos](generated/logos-1.svg)
+
+The default logo is a 1 cm square.
+Set either `width` or `height` to resize it proportionally.
+
 ## Cube patterns
 
 Use `cube-pattern` to draw the same staggered cubes as the slide decorations.

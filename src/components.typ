@@ -25,7 +25,7 @@
         align: (center + horizon, left + horizon, left + horizon, right + horizon),
         columns: (4%, 1fr, auto, auto),
         column-gutter: 1em,
-        image(graphics.cea-logo, height: 24pt),
+        graphics.cea-logo(height: 24pt),
         block(width: 100%, byline),
         event-info(self),
         text(weight: "bold", fill: self.colors.primary, context {
@@ -75,7 +75,7 @@
     stack(
       dir: ltr,
       spacing: 5%,
-      image(graphics.cea-logo, height: 40%),
+      graphics.cea-logo(height: 40%),
       self.info.at("extra-logos", default: self.info.logo),
     ),
     v(10%),
