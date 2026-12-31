@@ -11,12 +11,15 @@ arguments.
 {{#include ../examples/configuration.typ}}
 ```
 
-![French slide with a blue heading, blue list markers and a date in day/month/year order](generated/configuration-1.svg)
+![French slide with a red heading, red list markers and a date in day/month/year order](generated/configuration-1.svg)
 
 The default aspect ratio is `"16-9"`. For a projector with a different
 shape, use `"4-3"`, `"16-10"` or another pair of positive numbers separated
 by a hyphen. Check the cover and long headings on unusually wide or tall
 slides. The logo, type sizes and margins do not all scale together.
+
+Content slides use 16pt body text and 18pt bold subtitles.
+The body starts 90pt below the top edge, with 45pt on either side and 60pt reserved at the bottom.
 
 ## Language and dates
 
@@ -44,8 +47,7 @@ Use `text-font`, `math-font` and `code-font` to change the
 [default families](getting-started.md#install-from-source).
 The fonts must be available to the compiler.
 
-A setting passed to the theme applies across the deck. A slide’s
-`config:` argument takes precedence for that slide. For example, use
-`config-page(footer: none)` to suppress the footer, or
-`config-colors(primary: cea-archipel)` to change the accent.
-See the [two-column example](slides.md#two-columns).
+A setting passed to the theme applies across the deck.
+A slide’s `config:` argument takes precedence for that slide.
+For example, use `#slide(config: config-page(footer: none))[...]` to suppress the footer on one slide.
+Keep the [theme accent](graphics.md#palette) at its default, `cea-red`.

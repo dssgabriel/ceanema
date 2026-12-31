@@ -32,7 +32,6 @@ line. Touying can then use the short form when the full title does not fit.
 
 Use `slide` directly to control layout. Each content block supplies one
 column. In this example the first column gets twice the width of the second.
-The teal accent applies only to this slide.
 
 ```typst
 {{#include ../examples/columns.typ}}

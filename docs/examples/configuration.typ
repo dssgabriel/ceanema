@@ -9,7 +9,6 @@
     author: [Alex Martin],
     date: datetime(year: 2026, month: 3, day: 14),
   ),
-  config-colors(primary: cea-blue.dark),
 )
 
 == Conditions aux limites
