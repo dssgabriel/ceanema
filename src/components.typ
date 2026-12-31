@@ -9,8 +9,7 @@
     .join([ --- ])
 }
 
-// The clear space in the CEA guide (p. 5) is the height of the
-// underlined wordmark, about 35% of the square on each side.
+// Leave the height of the underlined wordmark clear on each side of the logo.
 #let clearance(side) = side * 0.36
 
 #let footer = config-page(

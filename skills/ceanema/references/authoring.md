@@ -57,13 +57,21 @@ Keep reusable plot functions and data separate from presentation content.
 
 - Pass Touying dictionaries such as `config-info(...)` as positional arguments to `ceanema.with`.
 - Use named arguments for `lang`, `aspect-ratio`, `text-font`, `math-font` and `code-font`.
-- English and French labels and dates are built in. Write the body in the requested language. For other languages, supply the outline title and closing messages explicitly.
-- The default is `"16-9"`. For another screen use a value such as `"4-3"` or `"16-10"` and inspect the covers again.
+- English and French labels and dates are built in.
+  Write the body in the requested language.
+  For other languages, supply the outline title and closing messages explicitly.
+- The default is `"16-9"`.
+  For another screen use a value such as `"4-3"` or `"16-10"` and inspect the covers again.
 - Use `short-title` for a crowded footer and `#short-heading[Compact heading]` on a long slide heading.
-- For multiple authors, use `authors` records with `name`, optional `affiliations` and `email`. A one-item tuple needs a trailing comma, as in `([Grenoble],)`.
-- Confirm whether to highlight a corresponding author. The zero-based `corresponding-author-idx` defaults to the first author.
-- For equal presenters, set `corresponding-author-idx: none` in `config-info`. No name is underlined or added to the footer. Use shared `institution` and `contact` fields for the closing slide if supplied.
-- Use `extra-logos` in `config-info` for supplied partner artwork on both covers. Keep the theme's CEA logo in place.
+- For multiple authors, use `authors` records with `name`, optional `affiliations` and `email`.
+  A one-item tuple needs a trailing comma, as in `([Grenoble],)`.
+- Confirm whether to highlight a corresponding author.
+  The zero-based `corresponding-author-idx` defaults to the first author.
+- For equal presenters, set `corresponding-author-idx: none` in `config-info`.
+  No name is underlined or added to the footer.
+  Use shared `institution` and `contact` fields for the closing slide if supplied.
+- Use `extra-logos` in `config-info` for supplied partner artwork on both covers.
+  Keep the theme's CEA logo in place.
 - Keep `cea-red` as the theme accent and follow the [logo usage rules](https://dssgabriel.github.io/ceanema/graphics.html#cea-logo).
 
 ## Choose the slide structure

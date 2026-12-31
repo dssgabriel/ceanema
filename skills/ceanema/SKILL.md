@@ -1,6 +1,8 @@
 ---
 name: ceanema
-description: Create, adapt, edit or review scientific slide decks using the CEAnema theme for Typst and Touying. Use for presentations that request CEAnema, use its package or show rule, or need conversion to this CEA theme from a paper, notes or another deck.
+description: >-
+  Create, adapt, edit or review scientific slide decks using the CEAnema theme for Typst and Touying.
+  Use for presentations that request CEAnema, use its package or show rule, or need conversion to this CEA theme from a paper, notes or another deck.
 ---
 
 # CEAnema
@@ -10,10 +12,16 @@ Keep the scientific claims traceable to the supplied material and the slides edi
 
 ## Choose the scope
 
-- **New talk or conversion** — Read [Scientific content](references/scientific-content.md) to plan the argument and select evidence. Use [Authoring](references/authoring.md) to build the deck.
-- **Existing deck** — Identify the entry point, imported files, project build command and pinned versions. Read [Authoring](references/authoring.md) for theme behavior. Preserve the author's organization and make focused edits. Consult the [figure guidance](references/scientific-content.md#figures-and-data) when incorporating visuals.
-- **Review** — Use [Review](references/review.md) to inspect the deck and report findings. Leave the sources unchanged unless the author requests edits.
-- **Outline or advice only** — Answer at the requested level. A proposed outline does not require a project or a PDF.
+- **New talk or conversion** — Read [Scientific content](references/scientific-content.md) to plan the argument and select evidence.
+  Use [Authoring](references/authoring.md) to build the deck.
+- **Existing deck** — Identify the entry point, imported files, project build command and pinned versions.
+  Read [Authoring](references/authoring.md) for theme behavior.
+  Preserve the author's organization and make focused edits.
+  Consult the [figure guidance](references/scientific-content.md#figures-and-data) when incorporating visuals.
+- **Review** — Use [Review](references/review.md) to inspect the deck and report findings.
+  Leave the sources unchanged unless the author requests edits.
+- **Outline or advice only** — Answer at the requested level.
+  A proposed outline does not require a project or a PDF.
 
 ## Resolve uncertainty with the author
 
@@ -21,7 +29,8 @@ Read the brief and available source material first.
 Ask concise, grouped questions about missing information that would change the talk, especially the audience, duration excluding questions, language, purpose and main contribution.
 Ask about ambiguous notation, conflicting results or unclear attribution before committing to an interpretation.
 Explain the choice the answer will affect.
-For example, “Should the committee decide whether to deploy the solver, or assess the accuracy of the method? That determines which comparison I’ll lead with.”
+For example, “Should the committee decide whether to deploy the solver, or assess the accuracy of the method?
+That determines which comparison I’ll lead with.”
 
 For a substantial new talk, propose a short outline with approximate timings, the claim of each section and the evidence it needs.
 Invite the author to correct the emphasis before drafting the full deck, especially when several narratives are plausible.
