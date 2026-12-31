@@ -10,6 +10,8 @@ Import `config-info`, `config-page`, `config-colors` and `config-common` from [T
 ceanema(
   aspect-ratio: "16-9",
   lang: "en",
+  slides: (:),
+  outlines: (:),
   text-font: "Poppins",
   math-font: "Libertinus Math",
   code-font: "Geist Mono",
@@ -25,19 +27,27 @@ See [theme settings](configuration.md) and [metadata fields](metadata.md).
 
 ## Slide constructors
 
-All four accept a `config` dictionary that applies to that slide.
+All slide constructors accept a `config` dictionary that applies to that slide.
 Use `utils.merge-dicts(...)` from Touying to combine configurations.
+
+See [slide variants](slides.md#slide-variants) for the layouts available to each constructor.
+Pass an unsized `image` as `photo` and use the same `focal-point` coordinates as [cea-photo](#cea-photo).
 
 ### slide
 
 ```typst
-slide(title: auto, config: (:), repeat: auto, setting: body => body,
-      composer: auto, ..bodies)
+slide(title: auto, title-color: auto, decoration: auto, variant: auto, photo: none,
+      focal-point: (50%, 50%), event-color: auto, config: (:), repeat: auto,
+      setting: body => body, composer: auto, ..bodies)
 ```
 
 | Argument | Use |
 | --- | --- |
 | `title` | Override the current level-two heading. |
+| `decoration` | Inherit the deck setting with `auto`, hide the cubes with `none` or restore them with `"header"`. |
+| `variant` | Choose `"right-panel"` (default), `"left-panel"`, `"top-banner"`, `"bottom-banner"` or `"full-bleed"` when supplying a photograph. |
+| `title-color` | Override the white title on a top banner or the accent colour on other headers. |
+| `event-color` | Override white footer text over a side photograph. The slide number keeps its accent colour. |
 | `repeat` | Set the number of animation steps explicitly. |
 | `setting` | Apply a function to the slide body, such as `align.with(center)`. |
 | `composer` | Arrange the bodies using column widths or a custom function. |
@@ -45,29 +55,56 @@ slide(title: auto, config: (:), repeat: auto, setting: body => body,
 
 [Two-column example](slides.md#two-columns)
 
+### quote-slide
+
+```typst
+quote-slide(attribution: none, photo: none, focal-point: (50%, 50%),
+            background: auto, color: auto, config: (:), body)
+```
+
+The default is dark text on white.
+With a photograph, `color` defaults to white and `background` sets the overlay colour, black at 40% opacity by default.
+Use `background: none` to leave the photograph unshaded.
+The CEA logo sits directly on the background.
+
 ### title-slide
 
 ```typst
-title-slide(config: (:), affiliations: true)
+title-slide(config: (:), affiliations: true, photo: none,
+            focal-point: (50%, 50%), event-color: auto)
 ```
 
 Show the title, subtitle, authors and event details.
+On both title and closing slides, the conference and date appear in white over a photograph and in the theme text colour otherwise.
+Set `event-color: cea-black` for a light photograph.
 [Multiple-author example](metadata.md#multiple-authors)
+
+### section-slide
+
+```typst
+section-slide(title, config: (:), variant: auto, photo: none, focal-point: (50%, 50%))
+```
+
+Start a numbered section with a customized divider.
+Use this instead of a level-one heading for that section.
+With a photograph, choose `"right-panel"` (default) or `"left-panel"`.
 
 ### outline-slide
 
 ```typst
-outline-slide(title: auto, config: (:))
+outline-slide(title: auto, config: (:), columns: auto)
 ```
 
-List top-level sections.
+List top-level sections in one or two columns.
+With `auto`, the outline uses the theme’s `outlines` setting, which defaults to one column.
 The default title follows the selected language.
 [Outline example](slides.md#sections-and-the-outline)
 
 ### end-slide
 
 ```typst
-end-slide(config: (:), thanks: auto, questions: auto, affiliations: true)
+end-slide(config: (:), thanks: auto, questions: auto, affiliations: true,
+          photo: none, focal-point: (50%, 50%), event-color: auto)
 ```
 
 Show the corresponding author’s contact details.

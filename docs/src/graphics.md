@@ -26,6 +26,8 @@ The CEA graphic charter specifies a minimum height of 10 mm in print and 30 pixe
 
 ## Photographic masks
 
+For a complete [photographic slide](slides.md#photographs), pass `photo` to its constructor.
+Use `cea-photo` to place a mask yourself.
 Pass an unsized image to `cea-photo` and set the frame dimensions on the mask.
 By default, the frame fits the available width and height while keeping the proportions of the selected layout.
 Set just `width` or `height` to control one dimension and let the other follow.
