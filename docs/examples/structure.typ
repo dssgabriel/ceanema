@@ -9,6 +9,8 @@
 
 == How does temperature change?
 
+=== One-dimensional heat equation
+
 $ (partial T)/(partial t) = alpha (partial^2 T)/(partial x^2) $
 
 = Numerical method

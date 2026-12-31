@@ -1,8 +1,8 @@
 # API reference
 
-These are the public functions exported by `ceanema`. The signatures
-show default values. Import `config-info`, `config-page`, `config-colors`
-and `config-common` from [Touying](https://typst.app/universe/package/touying/).
+These are the public functions exported by `ceanema`.
+The signatures show default values.
+Import `config-info`, `config-page`, `config-colors` and `config-common` from [Touying](https://typst.app/universe/package/touying/).
 
 ## ceanema
 
@@ -18,7 +18,8 @@ ceanema(
 )
 ```
 
-Apply with `#show: ceanema.with(...)`. The show rule supplies `body`.
+Apply with `#show: ceanema.with(...)`.
+The show rule supplies `body`.
 Pass Touying configuration dictionaries as positional arguments.
 See [theme settings](configuration.md) and [metadata fields](metadata.md).
 
@@ -59,7 +60,8 @@ Show the title, subtitle, authors and event details.
 outline-slide(title: auto, config: (:))
 ```
 
-List top-level sections. The default title follows the selected language.
+List top-level sections.
+The default title follows the selected language.
 [Outline example](slides.md#sections-and-the-outline)
 
 ### end-slide
@@ -70,9 +72,7 @@ end-slide(config: (:), thanks: auto, questions: auto, affiliations: true)
 
 Show the corresponding author’s contact details.
 With [`corresponding-author-idx: none`](metadata.md#presenting-together), show the shared `institution` and `contact` instead.
-Override either
-[localized message](configuration.md#language-and-dates) or pass
-`none` to omit it.
+Override either [localized message](configuration.md#language-and-dates) or pass `none` to omit it.
 
 ## cea-logo
 

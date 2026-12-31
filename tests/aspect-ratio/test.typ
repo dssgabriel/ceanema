@@ -12,5 +12,8 @@
 
 #layout(size => {
   assert(calc.abs(page.width / page.height - 1.6) < 0.001)
+  assert(calc.abs(size.width - (page.width - 90pt)) < 0.01pt)
+  assert(calc.abs(size.height - (page.height - 150pt)) < 0.01pt)
+  assert(text.size == 16pt)
   [A 16:10 presentation.]
 })

@@ -30,10 +30,15 @@ If the data only compare two implementations at one mesh size, name the implemen
 Ask before interpreting a correlation as a mechanism.
 
 - Preserve symbols, units, uncertainty, sample sizes, normalization, baselines and experimental conditions relevant to the comparison.
-- Define unfamiliar symbols before or alongside an equation. Typeset the equation in Typst and explain the term the audience should follow.
-- Check numerical transformations against the original data. Distinguish relative changes from percentage points and measured results from projections.
-- Cite borrowed results and figures on the slide where they appear. Use supplied bibliographic records or verified source details. Mark an adaptation when the figure has changed.
-- If the author supplies conflicting numbers, ask a concrete question such as “Table 2 reports a median while the abstract reports a mean. Which statistic should headline the comparison?”
+- Define unfamiliar symbols before or alongside an equation.
+  Typeset the equation in Typst and explain the term the audience should follow.
+- Check numerical transformations against the original data.
+  Distinguish relative changes from percentage points and measured results from projections.
+- Cite borrowed results and figures on the slide where they appear.
+  Use supplied bibliographic records or verified source details.
+  Mark an adaptation when the figure has changed.
+- If the author supplies conflicting numbers, ask a concrete question such as “Table 2 reports a median while the abstract reports a mean.
+  Which statistic should headline the comparison?”
 
 ## Figures and data
 
@@ -47,7 +52,8 @@ Check how the figure renders in the deck before suggesting changes.
 Compare typography across the full set of figures and against the theme at presentation size.
 When the lettering clashes with the deck or varies inconsistently between figures, **ask the author which font to use** before restyling or carrying the conflict into the final deck.
 The author may prefer a family outside the theme.
-For example, “The plots use Inter and the diagrams use Helvetica. Which family should I use for figure labels throughout?”
+For example, “The plots use Inter and the diagrams use Helvetica.
+Which family should I use for figure labels throughout?”
 Apply the agreed choice to figure text, preserving mathematical notation and intentional typographic distinctions.
 If the labels are embedded in a bitmap or outlined in an SVG, ask for editable source or permission to redraw.
 Continue with unaffected slides while awaiting guidance.

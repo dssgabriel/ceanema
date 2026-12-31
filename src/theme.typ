@@ -42,6 +42,8 @@
   let page = config-page(..utils.page-args-from-aspect-ratio(aspect-ratio))
 
   let common = config-common(
+    // Let Typst apply the strong weight once, without an extra bold alert.
+    show-strong-with-alert: false,
     slide-fn: slide,
     new-section-slide-fn: new-section-slide,
     receive-body-for-new-section-slide-fn: false,

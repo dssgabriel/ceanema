@@ -3,8 +3,13 @@
 ## CEA logo
 
 Use `cea-logo` to place the logo independently of the slide layout.
-The standard and inverted logos use CEA red even when you change the theme’s primary color.
-The two monochrome variants work for black-and-white printing.
+Follow the CEA graphic charter.
+
+- Use the standard logo by default.
+- Use the inverted logo (red lettering and rule on white) only on red backgrounds or backgrounds incompatible with CEA red.
+- Use the black or white monochrome variants only when color printing or display is impossible.
+
+Keep the square background, proportions, orientation and opacity intact.
 
 ```typst
 {{#include ../examples/logos.typ}}
@@ -14,6 +19,10 @@ The two monochrome variants work for black-and-white printing.
 
 The default logo is a 1 cm square.
 Set either `width` or `height` to resize it proportionally.
+
+The theme reserves clear space around the CEA logo on covers and in the footer.
+When placing the logo yourself, leave at least the height of the underlined CEA lettering on all four sides (about 35% of the square’s width).
+The CEA graphic charter specifies a minimum height of 10 mm in print and 30 pixels on the web.
 
 ## Decorative patterns
 
@@ -70,9 +79,9 @@ For example, `cea-blue.dark` and `color-palette.dblue` give the same color.
 | `cea-opera` | `opera` | `#BD987A` |
 | `cea-glycine` | `glycine` | `#A72587` |
 
-The palette also exposes `text` (gray), `primary` (red), `secondary`
-(yellow), `complementary-dark` (dark blue) and `complementary-light`
-(light blue). Override `primary` with [theme configuration](configuration.md)
-to change headings, list markers and decorative cubes. The CEA logo
-keeps its original colors. Standalone patterns use their own
-`color` argument.
+Keep `primary` at `cea-red` for headings, list markers and slide decorations.
+Reserve Archipel, Macaron, Glycine and Opéra for complex graphics that need more colors than the main palette provides.
+For scientific figures, feel free to use the plotting library’s default palette or retain the colors of a supplied figure.
+
+The palette also exposes `text` (gray), `secondary` (yellow), `complementary-dark` (dark blue) and `complementary-light` (light blue).
+Standalone patterns use their own `color` argument.
