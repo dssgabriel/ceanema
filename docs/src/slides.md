@@ -19,8 +19,9 @@ The first section creates a numbered divider.
 
 ![Numbered Physical model section divider](generated/structure-2.svg)
 
-The next heading opens the first content slide. Its footer counts the
-outline and divider as slides 1 and 2.
+Use `===` for a bold, unnumbered subtitle within a slide.
+You can use several subtitles on the same slide.
+Only the `=` headings appear in the outline.
 
 ![Heat equation on the third slide](generated/structure-3.svg)
 

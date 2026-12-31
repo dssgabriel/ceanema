@@ -8,6 +8,7 @@
 )
 
 #let content-style(colors, body) = {
+  show heading.where(level: 3): it => text(size: 18pt, weight: "bold", fill: colors.text, it.body)
   set list(marker: x => {
     let markers = (text(fill: colors.primary, sym.square.filled), sym.square.filled)
     markers.at(calc.min(x, markers.len() - 1))

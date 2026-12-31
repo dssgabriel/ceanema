@@ -10,6 +10,8 @@
 
 == Finite differences
 
+=== Discretization
+
 - Choose a *grid*.
   - Set the spacing to `h`.
 + Sample the function.
@@ -18,6 +20,8 @@
 + Compute the central difference.
 
 $ f'(x) approx (f(x+h) - f(x-h)) / (2h) $
+
+=== Implementation
 
 ```python
 def derivative(f, x, h):
