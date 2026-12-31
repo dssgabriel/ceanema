@@ -83,6 +83,18 @@ cea-logo(variant: "standard", width: auto, height: auto)
 Choose `"standard"`, `"inverted"`, `"monochrome"` or `"monochrome-inverted"`.
 The [logo](graphics.md#cea-logo) defaults to a 1 cm square and keeps its proportions within the specified dimensions.
 
+## cea-photo
+
+```typst
+cea-photo(photo, variant: "cover", width: auto, height: auto, focal-point: (50%, 50%))
+```
+
+Pass an `image` and choose a [photographic mask](graphics.md#photographic-masks) from `"cover"`, `"left"`, `"right"`, `"top"`, `"bottom"` or `"full"`.
+By default the frame fits the available space.
+Setting one dimension preserves the layout’s aspect ratio, and setting both gives the exact frame size.
+Supply `alt` on the source image to include its description in the tagged PDF.
+Supply horizontal and vertical focal coordinates as percentages from 0% to 100%.
+
 ## cea-pattern
 
 ```typst

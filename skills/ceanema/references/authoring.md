@@ -74,6 +74,12 @@ Keep reusable plot functions and data separate from presentation content.
   Keep the theme's CEA logo in place.
 - Keep `cea-red` as the theme accent and follow the [logo usage rules](https://dssgabriel.github.io/ceanema/graphics.html#cea-logo).
 
+For a [masked photograph](https://dssgabriel.github.io/ceanema/graphics.html#photographic-masks), pass the original image to `cea-photo`.
+Leave both dimensions automatic to fit the available space, or set one to keep the layout’s proportions.
+Check the rendered crop and adjust `focal-point` to keep the subject visible.
+For meaningful photographs, supply `alt` on the image describing the visible subject after cropping.
+Ask the author which detail matters if the photograph has several possible subjects.
+
 ## Choose the slide structure
 
 | Intent | CEAnema idiom |
