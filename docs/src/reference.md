@@ -74,12 +74,32 @@ Override either
 [localized message](configuration.md#language-and-dates) or pass
 `none` to omit it.
 
-## cube-pattern
+## cea-logo
 
 ```typst
-cube-pattern(rows, color: cea-red, size: 18pt)
+cea-logo(variant: "standard", width: auto, height: auto)
 ```
 
-Supply an array of strings containing `#` and `.`. The positive length
-`size` is half a cube’s width. See the [example](graphics.md)
-and [color constants](graphics.md#palette).
+Choose `"standard"`, `"inverted"`, `"monochrome"` or `"monochrome-inverted"`.
+The [logo](graphics.md#cea-logo) defaults to a 1 cm square and keeps its proportions within the specified dimensions.
+
+## cea-pattern
+
+```typst
+cea-pattern(kind, width: 100%, height: 2cm, size: 36pt, color: cea-red)
+```
+
+Fill a rectangle with [repeating artwork](graphics.md#decorative-patterns).
+Choose `"cubes"`, `"lines"` or `"corners"` for `kind`.
+The positive length `size` controls the horizontal distance between repeats.
+
+## pattern-grid
+
+```typst
+pattern-grid(kind, rows, color: cea-red, size: 36pt)
+```
+
+Choose `"cubes"`, `"corners"` or `"lines"`.
+Supply an array of strings containing `#` for occupied cells and `.` for gaps.
+The positive length `size` sets the horizontal column spacing.
+See [custom grids](graphics.md#custom-grids) and [color constants](graphics.md#palette).

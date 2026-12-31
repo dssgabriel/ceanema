@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 147.967 143.197">
+  <g id="lines" fill="none" stroke="currentColor" stroke-width="3.563">
+    <path id="square" d="M0 76.639V30.384H46.255 M67.92 30.384H114.175V76.639
+                         M114.175 92.942V139.197H67.92 M46.255 139.197H0V92.942"/>
+    <use href="#square" x="29.792" y="-30.384"/>
+    <path d="M0 139.197L29.792 108.813 M114.175 30.384L143.967 0"/>
+  </g>
+</svg>
