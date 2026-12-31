@@ -71,5 +71,5 @@ Omit both to leave the contact block empty, even when individual authors have em
 
 Pass an image or a row of images as `extra-logos` in `config-info`.
 For example, `extra-logos: image("partner.svg", height: 15%)` places a
-partner’s logo beside the CEA logo. When set, `extra-logos` takes
-precedence over `logo`.
+partner’s logo beside the CEA logo, centered vertically.
+When set, `extra-logos` takes precedence over `logo`.

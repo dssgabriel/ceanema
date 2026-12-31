@@ -1,5 +1,5 @@
 #import "@preview/touying:0.8.1": config-common, touying-slide, touying-slide-wrapper, utils
-#import "components.typ": header, footer, cover-page, section-page, cover, author-details, contact
+#import "components.typ": header, footer, cover-page, section-page, center-section, cover, author-details, contact
 
 // Touying applies config when rendering. Resolve it here too for components
 // built before touying-slide, including covers and list markers.
@@ -41,7 +41,7 @@
   self = page-defaults(self, footer, header)
 
   let colors = utils.merge-dicts(self, config).colors
-  set text(fill: colors.text, size: 14pt)
+  set text(fill: colors.text, size: 16pt)
   touying-slide(
     self: self,
     config: config,
@@ -111,18 +111,17 @@
   let colors = utils.merge-dicts(self, config).colors
   self = page-defaults(self, footer, section-page(colors))
   set text(fill: colors.text)
-  let body = stack(
-    dir: ttb,
-    grid(
-      align: (right + bottom, right + bottom, left + horizon),
-      columns: (0.22fr, auto, 0.7fr),
-      column-gutter: (1pt, 3em),
-      text(weight: "bold", size: 128pt, fill: colors.primary,
-        utils.display-current-heading-number(level: 1, numbering: "1")),
-      text(weight: "bold", size: 48pt, fill: colors.primary, sym.square.filled),
-      text(weight: "bold", size: 64pt, utils.display-current-heading(level: 1, numbered: false)),
-    ),
-    v(75pt + 5em),
+  let body = grid(
+    align: (right + bottom, right + bottom, left + horizon),
+    columns: (0.22fr, auto, 0.7fr),
+    column-gutter: (1pt, 3em),
+    text(weight: "bold", size: 128pt, fill: colors.primary,
+      utils.display-current-heading-number(level: 1, numbering: "1")),
+    text(weight: "bold", size: 48pt, fill: colors.primary, sym.square.filled),
+    text(weight: "bold", size: 64pt, {
+      set par(leading: 0.35em)
+      utils.display-current-heading(level: 1, numbered: false)
+    }),
   )
-  touying-slide(self: self, config: config, setting: align.with(bottom), body)
+  touying-slide(self: self, config: config, setting: center-section, body)
 })

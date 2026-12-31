@@ -10,7 +10,7 @@
 
 == Finite differences
 
-- Choose a grid.
+- Choose a *grid*.
   - Set the spacing to `h`.
 + Sample the function.
   + Evaluate both neighbours.

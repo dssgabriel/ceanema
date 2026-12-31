@@ -6,7 +6,7 @@
   config-info(title: [Sections], authors: ((name: "Alex Martin",),), date: none),
 )
 
-= Context
+= Numerical method
 
 This paragraph must appear on its own slide after the divider.
 

@@ -24,23 +24,15 @@
 // Typst uses a Unicode minus sign, but SVG expects an ASCII hyphen.
 #let svg-number(value) = str(value).replace("−", "-")
 
-#let repeat-shape(viewport, color, shape, id, positions, scale: "1") = {
+#let repeat-shape(viewport, color, shape, id, positions) = {
   let cells = positions.map(((x, y)) =>
     "<use href=\"#" + id + "\" x=\"" + svg-number(x) + "\" y=\"" + svg-number(y) + "\"/>"
   ).join()
   bytes(
     "<svg xmlns=\"http://www.w3.org/2000/svg\" " + viewport + " color=\"" + color.to-hex() + "\">"
-    + "<defs>" + shape + "</defs><g transform=\"scale(" + scale + ")\">" + cells + "</g></svg>"
+    + "<defs>" + shape + "</defs>" + cells + "</svg>"
   )
 }
-
-// The rounded vertical scale preserves the original slide decorations.
-#let half-width = 18
-#let row-height = 1.67 * half-width
-#let cubes(viewport, color, positions) = repeat-shape(
-  viewport, color, cube + "<g id=\"cell\" transform=\"scale(1, 0.5988)\"><use href=\"#cube\"/></g>",
-  "cell", positions, scale: str(half-width) + " " + str(row-height),
-)
 
 // Bounds include the stroke of the standalone motif.
 #let motifs = (
@@ -113,49 +105,59 @@
   image(repeat-shape(viewport, color, tile.shape, tile.id, positions), width: width)
 }
 
-// In cube units the width is 2 and adjacent rows share a sloping edge.
-// Stagger alternate rows by half a cube, centered on the pattern origin.
-#let pattern(rows, offset: 0) = {
-  let positions = ()
-  for (row, cells) in rows.enumerate() {
-    let stagger = calc.rem(row, 2) - 0.5
-    for (column, cell) in cells.clusters().enumerate() {
-      if cell == "#" {
-        positions.push((2 * (offset + column) + stagger, row + 0.5))
-      }
-    }
-  }
-  positions
+// Use the same pitch across layouts. Alternate rows extend half a cube
+// beyond the right edge. The section strip also bleeds on the left.
+#let columns = 42.5
+#let row-step = motifs.cubes.row.last()
+
+#let decoration-grid(rows) = {
+  let (_, top, _, bottom) = motifs.cubes.bounds
+  let pitch = motifs.cubes.column.first()
+  // Match the cover crop in PowerPoint layout 1 on every slide.
+  let hide-top = 0.46 * pitch
+  let count = calc.max(..rows.map(row => row.len()))
+  let visible = calc.min(count, columns)
+  let left = -pitch / 2
+  let height = (rows.len() - 1) * row-step + bottom - top - hide-top
+  (
+    positions: grid-positions("cubes", rows),
+    bounds: (left, top + hide-top, visible * pitch, height),
+    width: visible / columns,
+    height: height / (columns * pitch),
+  )
 }
 
-#let header-pattern = pattern((
-  "##.#######",
-  "...##.####",
-  ".......###",
-), offset: 23)
-
-#let cover-pattern = pattern((
-  "###########",
-  "###########",
-  "###########",
-  "##..#######",
-  "....#######",
-  "....#######",
-  "....#######",
-  "....##.####",
-  "........###",
-), offset: 21)
-
-#let section-pattern = pattern((
-  "################################",
-  "################################",
+#let cover-pattern = decoration-grid((
+  "##########",
+  "##########",
+  "##########",
+  "##..######",
+  "....######",
+  "....######",
+  "....######",
+  "....##.###",
+  "........##",
 ))
 
-// Slide decorations use the full page or header as their clipping viewport.
-#let decoration(color, pattern) = layout(size => {
-  let viewport = "width=\"" + str(size.width.pt()) + "pt\" height=\"" + str(size.height.pt()) + "pt\""
-  image(cubes(viewport, color, pattern))
-})
+#let header-pattern = decoration-grid((
+  "##.######",
+  "...##.###",
+  ".......##",
+))
+
+#let section-pattern = {
+  let strip = decoration-grid(("#" * calc.ceil(columns),) * 2)
+  // The stagger leaves half a cell open at the left of the second row.
+  strip.positions.push((strip.bounds.first(), row-step))
+  strip
+}
+
+#let header-width = header-pattern.width * 100%
+#let section-height(width) = width * section-pattern.height
+
+#let decoration(color, pattern) = layout(area =>
+  grid-image("cubes", pattern.positions, pattern.bounds, area.width * pattern.width, color)
+)
 
 /// Draw selected motifs. Each # marks an occupied cell and each . a gap.
 /// Size is the horizontal distance between adjacent columns.

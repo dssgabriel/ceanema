@@ -9,23 +9,28 @@
     .join([ --- ])
 }
 
+// The clear space in the CEA guide (p. 5) is the height of the
+// underlined wordmark, about 35% of the square on each side.
+#let clearance(side) = side * 0.36
+
 #let footer = config-page(
-  footer: self => {
+  footer: self => context {
     set text(size: 10pt, fill: self.colors.text)
     let info = self.info
     let title = if info.short-title == auto { info.title } else { info.short-title }
 
     let byline = (title, contributors(info).corresponding-author.name).filter(present).join([ --- ])
+    let side = calc.max(10mm, page.width * (28.82 / 960))
+    let gap = clearance(side)
     align(bottom, block(
       width: 100%,
-      height: 40pt,
-      inset: (rest: 8pt, right: 8pt + 1em),
+      inset: (y: gap, x: calc.max(gap, page.width * (20.31 / 960))),
       fill: self.colors.white,
       grid(
         align: (center + horizon, left + horizon, left + horizon, right + horizon),
-        columns: (4%, 1fr, auto, auto),
-        column-gutter: 1em,
-        graphics.cea-logo(height: 24pt),
+        columns: (side, 1fr, auto, auto),
+        column-gutter: gap,
+        graphics.cea-logo(width: side),
         block(width: 100%, byline),
         event-info(self),
         text(weight: "bold", fill: self.colors.primary, context {
@@ -35,8 +40,10 @@
     ))
   },
   footer-descent: 0%,
-  margin: (bottom: 20pt + 5%),
+  margin: (bottom: 60pt),
 )
+
+#let body-inset = 45pt
 
 #let header = config-page(
   header: self => {
@@ -49,36 +56,48 @@
 
     align(top, block(width: 100%, height: 70pt, fill: self.colors.white, {
       place(top + right, graphics.decoration(self.colors.primary, graphics.header-pattern))
-      block(height: 100%, width: 100%, inset: 1em, title)
+      block(height: 100%, width: 100%, inset: (
+        y: 1em, left: body-inset, right: graphics.header-width,
+      ), title)
     }))
   },
   header-ascent: 0%,
-  margin: (top: 50pt + 5%),
+  margin: (x: body-inset, top: 90pt),
 )
 
 #let cover-page(colors) = config-page(
   fill: colors.white,
+  margin: (left: 6%, top: 10.63%),
   background: place(top + right, graphics.decoration(colors.primary, graphics.cover-pattern)),
 )
 
 #let section-page(colors) = config-page(
+  margin: (top: 0pt),
   fill: colors.white,
-  background: graphics.decoration(colors.primary, graphics.section-pattern),
+  background: place(top, graphics.decoration(colors.primary, graphics.section-pattern)),
+)
+
+#let center-section(body) = context block(
+  height: 100%,
+  inset: (top: graphics.section-height(page.width)),
+  align(horizon, body),
 )
 
 // Keep each detail as a separate stack item so the cover controls spacing.
-#let cover(self, title, subtitle, ..details) = {
+#let cover(self, title, subtitle, ..details) = context {
   set text(fill: self.colors.text)
+  let side = 142.02 * calc.min(page.width / 960, page.height / 540)
   stack(
     dir: ttb,
     spacing: 5%,
-    stack(
-      dir: ltr,
-      spacing: 5%,
-      graphics.cea-logo(height: 40%),
+    grid(
+      columns: (side, 1fr),
+      column-gutter: clearance(side),
+      align: left + horizon,
+      graphics.cea-logo(width: side),
       self.info.at("extra-logos", default: self.info.logo),
     ),
-    v(10%),
+    v(clearance(side) + 1.25em),
     if present(title) { text(size: 36pt, weight: "bold", title) },
     if present(subtitle) { text(size: 24pt, subtitle) },
     v(1fr),
@@ -121,5 +140,5 @@
     person.name,
     if present(person.email) { link("mailto:" + person.email) } else { info.contact },
   ).filter(present)
-  if lines.len() > 0 { text(size: 16pt, lines.join[\ ]) }
+  if lines.len() > 0 { text(size: 14pt, lines.join[\ ]) }
 }
