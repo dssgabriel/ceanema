@@ -42,34 +42,45 @@
   "cell", positions, scale: str(half-width) + " " + str(row-height),
 )
 
-// Horizontal and vertical repeat vectors measured in the CEA artwork.
+// Column and row vectors measured in the CEA artwork.
 #let motifs = (
-  cubes: (cube, "cube", (2, 0), (1, 1.67)),
-  corners: (corner, "corner", (48.34, 0), (0, 39.9)),
-  lines: (lines, "lines", (144, 78.4), (-29.8, 139.2)),
+  cubes: (
+    shape: cube, id: "cube", column: (2, 0), row: (1, 1.67),
+  ),
+  corners: (
+    shape: corner, id: "corner", column: (48.34, 0), row: (0, 39.9),
+  ),
+  lines: (
+    shape: lines, id: "lines", column: (143.967, 78.43), row: (-29.792, 139.197),
+    // Upper left of CEA_PATTERN artboard 1.
+    origin: (103.94, 4.29),
+  ),
 )
 
 /// Fill a rectangle with a repeating motif. Size is the horizontal pitch.
 #let cea-pattern(kind, width: 100%, height: 2cm, size: 36pt, color: cea-red) = {
   assert(type(size) == length and size > 0pt, message: "Expected a positive pattern size.")
-  let (shape, id, (dx, dy), (sx, sy)) = motifs.at(kind)
+  let tile = motifs.at(kind)
+  let (dx, dy) = tile.column
+  let (sx, sy) = tile.row
   block(width: width, height: height, clip: true, breakable: false, layout(area => {
     let w = area.width / size * dx
     let h = area.height / size * dx
-    // Each row rises by dy per column. Find the rows crossing the viewport
+    let (left, top) = tile.at("origin", default: (0, 0))
+    // Each row descends by dy per column. Find the rows crossing the viewport
     // from their intercepts at x = 0, allowing a motif beyond each edge.
     let pitch = sy - sx * dy / dx
     let positions = ()
-    for row in range(calc.floor(-w * dy / dx / pitch) - 1, calc.ceil(h / pitch) + 2) {
-      let start = calc.floor(-row * sx / dx)
+    for row in range(calc.floor(-(w + left) * dy / dx / pitch) - 1, calc.ceil((h + top) / pitch) + 2) {
+      let start = calc.floor((left - row * sx) / dx)
       for col in range(start - 1, start + calc.ceil(w / dx) + 2) {
-        let x = col * dx + row * sx
-        let y = col * dy + row * sy
+        let x = col * dx + row * sx - left
+        let y = col * dy + row * sy - top
         if -sy <= y and y <= h + sy { positions.push((x, y)) }
       }
     }
     let viewport = "viewBox=\"0 0 " + str(w) + " " + str(h) + "\""
-    image(repeat-shape(viewport, color, shape, id, positions), width: area.width, height: area.height)
+    image(repeat-shape(viewport, color, tile.shape, tile.id, positions), width: area.width, height: area.height)
   }))
 }
 
