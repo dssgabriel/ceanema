@@ -93,12 +93,13 @@ Fill a rectangle with [repeating artwork](graphics.md#decorative-patterns).
 Choose `"cubes"`, `"lines"` or `"corners"` for `kind`.
 The positive length `size` controls the horizontal distance between repeats.
 
-## cube-pattern
+## pattern-grid
 
 ```typst
-cube-pattern(rows, color: cea-red, size: 36pt)
+pattern-grid(kind, rows, color: cea-red, size: 36pt)
 ```
 
-Supply an array of strings containing `#` and `.`. The positive length
-`size` is the width of one cube before the outline. See the [example](graphics.md#cube-patterns)
-and [color constants](graphics.md#palette).
+Choose `"cubes"`, `"corners"` or `"lines"`.
+Supply an array of strings containing `#` for occupied cells and `.` for gaps.
+The positive length `size` sets the horizontal column spacing.
+See [custom grids](graphics.md#custom-grids) and [color constants](graphics.md#palette).

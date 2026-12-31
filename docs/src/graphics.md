@@ -20,7 +20,7 @@ Set either `width` or `height` to resize it proportionally.
 Use `cea-pattern` to fill a rectangular strip with cubes, lines or corners.
 Set `width` and `height` to change the area covered.
 Set `size` to change the horizontal spacing between repeats, scaling the artwork with it.
-For cubes, both functions use the full cube width and default to `36pt`.
+For cubes, `size` is the full cube width before the outline.
 
 The gaps are transparent.
 The last example puts white corners on a blue background by wrapping the pattern in a filled block.
@@ -31,23 +31,25 @@ The last example puts white corners on a blue background by wrapping the pattern
 
 ![Red cubes, blue angular lines and white corners on blue](generated/patterns-1.svg)
 
-## Cube patterns
+## Custom grids
 
-Use `cube-pattern` to draw the same staggered cubes as the slide decorations.
-The function also works outside a presentation.
+Use `pattern-grid` to choose which cells to draw.
+Each `#` places one motif and each `.` leaves a gap.
+The same rows produce three different arrangements.
 
 ```typst
-{{#include ../examples/cubes.typ}}
+{{#include ../examples/pattern-grid.typ}}
 ```
 
-![A dark blue cluster of three staggered rows of cubes](generated/cubes-1.svg)
+![The same cells drawn with staggered cubes, aligned corners and diagonal lines](generated/pattern-grid-1.svg)
 
-Each `#` draws a cube and each `.` leaves a gap. The second row shifts
-half a cube to the right. The third aligns with the first. Empty cells
-between cubes preserve their spacing. Empty outer rows and columns add
-no padding. An empty pattern draws nothing.
+- `"cubes"` shifts every second row half a cube to the right.
+- `"corners"` aligns the rows and columns.
+- `"lines"` steps down and right across each row and down and left between rows.
 
-The example draws cubes 24pt wide before the outline.
+As with `cea-pattern`, `size` sets the horizontal distance between consecutive columns.
+The result fits the occupied cells, preserving internal gaps.
+An empty grid draws nothing.
 
 ## Palette
 

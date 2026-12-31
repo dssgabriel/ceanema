@@ -42,16 +42,19 @@
   "cell", positions, scale: str(half-width) + " " + str(row-height),
 )
 
-// Column and row vectors measured in the CEA artwork.
+// Bounds include the stroke of the standalone motif.
 #let motifs = (
   cubes: (
     shape: cube, id: "cube", column: (2, 0), row: (1, 1.67),
+    bounds: (-1.028, -1.568, 1.028, 0.928),
   ),
   corners: (
     shape: corner, id: "corner", column: (48.34, 0), row: (0, 39.9),
+    bounds: (10.25, 6, 38.721, 34.471),
   ),
   lines: (
     shape: lines, id: "lines", column: (143.967, 78.43), row: (-29.792, 139.197),
+    bounds: (-1.782, -1.782, 145.749, 140.979),
     // Upper left of CEA_PATTERN artboard 1.
     origin: (103.94, 4.29),
   ),
@@ -82,6 +85,32 @@
     let viewport = "viewBox=\"0 0 " + str(w) + " " + str(h) + "\""
     image(repeat-shape(viewport, color, tile.shape, tile.id, positions), width: area.width, height: area.height)
   }))
+}
+
+// Map occupied cells onto the same lattice used for rectangular fills.
+// Only the cubes alternate between two horizontal offsets.
+#let grid-positions(kind, rows) = {
+  let tile = motifs.at(kind)
+  let (dx, dy) = tile.column
+  let (sx, sy) = tile.row
+  let positions = ()
+  for (row, cells) in rows.enumerate() {
+    assert(type(cells) == str and cells.match(regex("[^.#]")) == none,
+      message: "Pattern rows must contain only '#' and '.'.")
+    let shift = if kind == "cubes" { calc.rem(row, 2) } else { row }
+    for (col, cell) in cells.clusters().enumerate() {
+      if cell == "#" {
+        positions.push((col * dx + shift * sx, col * dy + row * sy))
+      }
+    }
+  }
+  positions
+}
+
+#let grid-image(kind, positions, bounds, width, color) = {
+  let tile = motifs.at(kind)
+  let viewport = "viewBox=\"" + bounds.map(svg-number).join(" ") + "\""
+  image(repeat-shape(viewport, color, tile.shape, tile.id, positions), width: width)
 }
 
 // In cube units the width is 2 and adjacent rows share a sloping edge.
@@ -128,27 +157,22 @@
   image(cubes(viewport, color, pattern))
 })
 
-/// Draw a staggered grid of cubes. Each # marks a cube and each . a gap.
-/// Size is the width of one cube, excluding its outline.
-#let cube-pattern(rows, color: cea-red, size: 36pt) = {
+/// Draw selected motifs. Each # marks an occupied cell and each . a gap.
+/// Size is the horizontal distance between adjacent columns.
+#let pattern-grid(kind, rows, color: cea-red, size: 36pt) = {
   assert(type(rows) == array, message: "Expected an array of pattern strings.")
-  assert(type(size) == length and size > 0pt, message: "Expected a positive cube size.")
-  for row in rows {
-    assert(type(row) == str and row.match(regex("[^.#]")) == none,
-      message: "Pattern rows must contain only '#' and '.'.")
-  }
-  let positions = pattern(rows)
+  assert(type(size) == length and size > 0pt, message: "Expected a positive pattern size.")
+  let tile = motifs.at(kind)
+  let pitch = tile.column.first()
+  let (x0, y0, x1, y1) = tile.bounds
+  let positions = grid-positions(kind, rows)
   if positions.len() == 0 { return none }
 
-  // Fit the occupied cells, including the stroke at each vertex.
-  let padding = 0.5
-  let xs = positions.map(pos => pos.first() * half-width)
-  let ys = positions.map(pos => pos.last() * row-height)
-  let left = calc.min(..xs) - half-width - padding
-  let top = calc.min(..ys) - 1.54 * half-width - padding
-  let width = calc.max(..xs) + half-width + padding - left
-  let height = calc.max(..ys) + 0.9 * half-width + padding - top
-  let bounds = (left, top, width, height).map(svg-number).join(" ")
-  let svg = cubes("viewBox=\"" + bounds + "\"", color, positions)
-  image(svg, width: size * (width / (2 * half-width)))
+  let xs = positions.map(pos => pos.first())
+  let ys = positions.map(pos => pos.last())
+  let left = calc.min(..xs) + x0
+  let top = calc.min(..ys) + y0
+  let width = calc.max(..xs) + x1 - left
+  let height = calc.max(..ys) + y1 - top
+  grid-image(kind, positions, (left, top, width, height), size * (width / pitch), color)
 }
