@@ -3,7 +3,7 @@
 ## CEA logo
 
 Use `cea-logo` to place the logo independently of the slide layout.
-Follow the CEA graphic charter (pp. 6–7).
+Follow the CEA graphic charter.
 
 - Use the standard logo by default.
 - Use the inverted logo (red lettering and rule on white) only on red backgrounds or backgrounds incompatible with CEA red.
@@ -80,7 +80,7 @@ For example, `cea-blue.dark` and `color-palette.dblue` give the same color.
 | `cea-glycine` | `glycine` | `#A72587` |
 
 Keep `primary` at `cea-red` for headings, list markers and slide decorations.
-Reserve Archipel, Macaron, Glycine and Opéra for complex graphics that need more colors than the main palette provides (CEA graphic charter, pp. 14–16).
+Reserve Archipel, Macaron, Glycine and Opéra for complex graphics that need more colors than the main palette provides.
 For scientific figures, feel free to use the plotting library’s default palette or retain the colors of a supplied figure.
 
 The palette also exposes `text` (gray), `secondary` (yellow), `complementary-dark` (dark blue) and `complementary-light` (light blue).
