@@ -1,6 +1,7 @@
 #import "@preview/touying:0.8.1": (
   config-common, config-page, touying-set-config, touying-slide, touying-slide-wrapper, utils,
 )
+#import "colors.typ": scheme-colors
 #import "components.typ": (
   header, banner-title, footer, cover-page, cover-pattern, section-page, center-section, cover, author-details,
   contact, photo-layer, strip,
@@ -60,6 +61,7 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
+  assert("scheme" not in bodies.named(), message: "Content slides do not accept a scheme.")
   let name = resolve(variant, photo, layouts)
   let decoration = if decoration == auto { self.store.slide-decoration } else { decoration }
   assert(decoration in ("header", none), message: "Expected decoration to be \"header\" or none.")
@@ -90,24 +92,25 @@
 
 /// Set a short quotation and optional attribution over a solid colour or photograph.
 #let quote-slide(
-  attribution: none, photo: none, focal-point: (50%, 50%),
+  attribution: none, scheme: auto, photo: none, focal-point: (50%, 50%),
   background: auto, color: auto, config: (:), body,
 ) = touying-slide-wrapper(self => {
   let colors = utils.merge-dicts(self, config).colors
-  let fill = if background != auto { background } else if photo == none { colors.white }
+  let style = scheme-colors(colors, scheme, self.store.quote-scheme, photo: photo)
+  let fill = if background != auto { background } else if photo == none { style.background }
     else { rgb("#00000066") }
-  let ink = if color != auto { color } else if photo == none { colors.text } else { colors.white }
+  let ink = if color != auto { color } else if photo == none { style.text } else { colors.white }
   self = page-defaults(self, config-page(
     margin: (x: 15%, y: 12%),
     fill: if photo == none { fill } else { colors.white },
-    background: if photo == none { cover-pattern(colors) },
+    background: if photo == none { cover-pattern(style) },
   ))
   touying-slide(self: self, config: config, {
-    photo-layer("full", photo, focal-point, shade: fill)
+    photo-layer("full", photo, focal-point, shade: fill, logo: style.logo)
     set text(fill: ink)
     set par(leading: 0.4em)
-    let mark = if fill == colors.primary { smartquote() } else {
-      text(fill: colors.primary, size: 1.2em, smartquote())
+    let mark = if fill == style.primary { smartquote() } else {
+      text(fill: style.primary, size: 1.2em, smartquote())
     }
     align(horizon, grid(columns: (auto,), row-gutter: 24pt,
       text(size: 36pt, weight: "bold", quote(quotes: false, mark + body + mark)),
@@ -149,13 +152,14 @@
 })
 
 /// List the top-level sections with links to their dividers.
-#let outline-slide(title: auto, config: (:), columns: auto) = touying-slide-wrapper(self => {
+#let outline-slide(title: auto, config: (:), columns: auto, scheme: auto) = touying-slide-wrapper(self => {
   let columns = if columns == auto { self.store.outline-columns } else { columns }
   assert(columns in (1, 2), message: "Expected one or two outline columns.")
   let resolved = utils.merge-dicts(self, config)
   self.store.title = if title == auto { resolved.store.locale.contents } else { title }
-  let colors = resolved.colors
-  self = page-defaults(self, footer(strip: true), header("strip"), strip(colors))
+  let colors = scheme-colors(resolved.colors, scheme, self.store.outline-scheme)
+  self = page-defaults(self, footer(style: colors, strip: true),
+    header("strip", title-color: colors.primary), strip(colors))
   let body = context {
     let target = heading.where(level: 1)
     let split = if columns == 2 {
@@ -183,11 +187,11 @@
 
 // Touying supplies the heading through self and renders section text separately.
 #let new-section-slide(
-  config: (:), variant: auto, photo: none, focal-point: (50%, 50%), _body,
+  config: (:), scheme: auto, variant: auto, photo: none, focal-point: (50%, 50%), _body,
 ) = touying-slide-wrapper(self => {
   let name = resolve(variant, photo, panels)
-  let colors = utils.merge-dicts(self, config).colors
-  let base = if photo == none { footer() } else { config-page(margin: (bottom: 0pt)) }
+  let colors = scheme-colors(utils.merge-dicts(self, config).colors, scheme, self.store.section-scheme, photo: photo)
+  let base = if photo == none { footer(style: colors) } else { config-page(margin: (bottom: 0pt)) }
   self = page-defaults(self, base, section-page(colors, name))
   set text(fill: colors.text)
   let number = utils.display-current-heading-number(level: 1, numbering: "1")
@@ -216,10 +220,10 @@
 
 /// Scope the divider layout to one real heading so Touying handles links and numbering.
 #let section-slide(
-  title, config: (:), variant: auto, photo: none, focal-point: (50%, 50%),
+  title, config: (:), scheme: auto, variant: auto, photo: none, focal-point: (50%, 50%),
 ) = touying-set-config(
   config-common(new-section-slide-fn: new-section-slide.with(
-    config: config, variant: variant, photo: photo, focal-point: focal-point,
+    config: config, scheme: scheme, variant: variant, photo: photo, focal-point: focal-point,
   )),
   defer: true,
   heading(level: 1, title),

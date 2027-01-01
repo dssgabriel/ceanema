@@ -1,6 +1,7 @@
 #import "@preview/touying:0.8.1": config-page, utils
 #import "graphics.typ" as graphics
 #import "photo.typ": cea-photo
+#import "colors.typ": scheme-colors
 #import "metadata.typ": contributors, present
 
 #let event-info(self) = {
@@ -24,9 +25,10 @@
   (side, (x: calc.max(gap, width * (20.31 / 960)), y: gap))
 }
 
-#let footer(strip: false, panel: none, event-color: auto) = config-page(
+#let footer(style: none, strip: false, panel: none, event-color: auto) = config-page(
   footer: self => context {
-    set text(size: 10pt, fill: self.colors.text)
+    let colors = if style == none { scheme-colors(self.colors, auto, "white") } else { style }
+    set text(size: 10pt, fill: colors.text)
     let info = self.info
     let title = if info.short-title == auto { info.title } else { info.short-title }
 
@@ -36,12 +38,12 @@
     align(bottom + left, block(
       width: if strip { 100% - strip-width } else { 100% },
       inset: inset,
-      fill: if panel not in ("left", "right") { self.colors.white },
+      fill: if panel not in ("left", "right") { colors.background },
       grid(
         align: (center + horizon, left + horizon, left + horizon, right + horizon),
         columns: (side, 1fr, auto, auto),
         column-gutter: inset.y,
-        graphics.cea-logo(width: side),
+        graphics.cea-logo(variant: colors.logo, width: side),
         block(width: 100%, {
           set text(fill: ink) if panel == "left"
           byline
@@ -50,7 +52,7 @@
           set text(fill: ink) if panel == "right"
           event-info(self)
         },
-        text(weight: "bold", fill: self.colors.primary, context {
+        text(weight: "bold", fill: colors.at("counter", default: colors.primary), context {
           utils.slide-counter.display("1/") + utils.last-slide-number
         }),
       ),
@@ -123,18 +125,19 @@
 
 #let section-page(colors, variant) = config-page(
   margin: (top: 0pt, ..side-margins(variant)),
-  fill: colors.white,
+  fill: colors.background,
   background: if variant == "standard" {
     place(top, graphics.decoration(colors.primary, graphics.section-pattern))
   },
 )
 
 #let strip(colors) = config-page(
+  fill: colors.background,
   background: place(top + right, graphics.vertical-strip(colors.primary)),
 )
 
 // Place photos in the slide body so their alternative text survives PDF export.
-#let photo-layer(variant, photo, focus, divider: false, shade: none) = context {
+#let photo-layer(variant, photo, focus, divider: false, shade: none, logo: "standard") = context {
   let margin = page.margin
   let x = margin.left.length + margin.left.ratio * page.width
   let y = margin.top.length + margin.top.ratio * page.height
@@ -155,7 +158,7 @@
     }
     if divider or variant == "full" {
       let (side, inset) = footer-geometry(page.width)
-      place(bottom + left, dx: inset.x, dy: -inset.y, graphics.cea-logo(width: side))
+      place(bottom + left, dx: inset.x, dy: -inset.y, graphics.cea-logo(variant: logo, width: side))
     }
   }))
 }

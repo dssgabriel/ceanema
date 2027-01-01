@@ -36,3 +36,24 @@
   complementary-light: cea-blue.light,
   secondary: cea-yellow,
 )
+
+// Named schemes apply to a single slide. Keep Touying colour overrides on white.
+#let schemes = (
+  white: (logo: "standard"),
+  red: (background: cea-red, text: cea-white, primary: cea-white, logo: "inverted"),
+  black: (background: cea-black, text: cea-white, primary: cea-red, counter: cea-white, logo: "standard"),
+  blue: (background: cea-blue.dark, text: cea-white, primary: cea-white, logo: "inverted"),
+)
+
+#let check-scheme(name) = {
+  assert(type(name) == str and name in schemes, message: "Expected a scheme from " + repr(schemes.keys()))
+  name
+}
+
+#let scheme-colors(colors, local, default, photo: none) = {
+  let name = if photo != none {
+    assert(local in (auto, "white"), message: "Photographic slides require the white scheme.")
+    "white"
+  } else if local == auto { default } else { check-scheme(local) }
+  (background: colors.white, text: colors.text, primary: colors.primary) + schemes.at(name)
+}
