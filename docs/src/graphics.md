@@ -24,6 +24,57 @@ The theme reserves clear space around the CEA logo on covers and in the footer.
 When placing the logo yourself, leave at least the height of the underlined CEA lettering on all four sides (about 35% of the square’s width).
 The CEA graphic charter specifies a minimum height of 10 mm in print and 30 pixels on the web.
 
+## Photographic masks
+
+For a complete [photographic slide](slides.md#photographs), pass `photo` to its constructor.
+Use `cea-photo` to place a mask yourself.
+Pass an unsized image to `cea-photo` and set the frame dimensions on the mask.
+By default, the frame fits the available width and height while keeping the proportions of the selected layout.
+Set just `width` or `height` to control one dimension and let the other follow.
+Set both for an exact frame.
+The photo fills the frame without stretching, and the cubes scale with the frame height.
+When setting both dimensions, leave enough width for the cube pattern.
+
+| Variant | Frame |
+| --- | --- |
+| `"cover"` | Large cubes on the left edge of a nearly square cover photo |
+| `"right"` | Tall photo with cubes on the left edge |
+| `"left"` | Tall photo with cubes on the right edge |
+| `"top"` | Wide banner with cubes on the right edge |
+| `"bottom"` | Wide banner with cubes on the left edge |
+| `"full"` | Rectangular photo with a default aspect ratio of 16:9 |
+
+The gaps between cube faces are transparent.
+Place any logos separately.
+
+```typst
+#cea-photo(
+  image("hills.jpg", alt: "The sun above two mountain ridges."),
+  variant: "right",
+  width: 60%,
+  height: 190pt,
+  focal-point: (65%, 40%),
+)
+```
+
+![A landscape cropped to a right-hand panel with a sun above the hills](generated/photo-1.svg)
+
+<details>
+<summary>Runnable example with the landscape embedded</summary>
+
+````typst
+{{#include ../examples/photo.typ}}
+````
+
+</details>
+
+The focal point is measured from the top left of the original photo.
+Here the sun sits 65% across and 40% down.
+The crop centres that point as far as the image boundaries allow.
+Check that the subject stays clear of the cutouts.
+When the photo conveys information, supply `alt` on the image to describe what the audience can see after cropping.
+CEAnema passes this description to the tagged PDF as an unnumbered figure.
+
 ## Decorative patterns
 
 Use `cea-pattern` to fill a rectangular strip with cubes, lines or corners.

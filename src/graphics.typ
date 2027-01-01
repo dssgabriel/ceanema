@@ -159,6 +159,17 @@
   grid-image("cubes", pattern.positions, pattern.bounds, area.width * pattern.width, color)
 )
 
+// Use the same top crop and stagger as the horizontal decorations.
+#let strip-width = 100% / columns
+#let vertical-strip(color) = layout(area => {
+  let width = area.width / columns
+  let height = area.height / width * motifs.cubes.column.first()
+  let rows = calc.ceil(height / row-step) + 1
+  let strip = decoration-grid(("#",) * rows)
+  strip.bounds.last() = height
+  grid-image("cubes", strip.positions, strip.bounds, width, color)
+})
+
 /// Draw selected motifs. Each # marks an occupied cell and each . a gap.
 /// Size is the horizontal distance between adjacent columns.
 #let pattern-grid(kind, rows, color: cea-red, size: 36pt) = {

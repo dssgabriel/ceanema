@@ -24,18 +24,28 @@
 #let ceanema(
   aspect-ratio: "16-9",
   lang: "en",
+  slides: (:),
+  outlines: (:),
   text-font: "Poppins",
   math-font: "Libertinus Math",
   code-font: "Geist Mono",
   ..args,
   body
 ) = {
+  assert(slides.keys().all(k => k == "decoration"), message: "Only decoration is supported in slides.")
+  assert(outlines.keys().all(k => k == "columns"), message: "Only columns is supported in outlines.")
+  let decoration = slides.at("decoration", default: "header")
+  let columns = outlines.at("columns", default: 1)
+  assert(decoration in ("header", none), message: "Expected decoration to be \"header\" or none.")
+  assert(columns in (1, 2), message: "Expected one or two outline columns.")
   let colors = config-colors(..color-palette)
   let locale = locales.at(lang, default: locales.en)
   // Reapply explicit page options after each slide selects its decorations.
   let overrides = utils.merge-dicts((:), ..args.pos())
   let store = config-store(
     title: none,
+    slide-decoration: decoration,
+    outline-columns: columns,
     locale: locale,
     page-overrides: overrides.at("page", default: (:)),
   )

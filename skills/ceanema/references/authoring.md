@@ -74,6 +74,20 @@ Keep reusable plot functions and data separate from presentation content.
   Keep the theme's CEA logo in place.
 - Keep `cea-red` as the theme accent and follow the [logo usage rules](https://dssgabriel.github.io/ceanema/graphics.html#cea-logo).
 
+For a [photographic slide](https://dssgabriel.github.io/ceanema/slides.html#slide-variants), pass the original image as `photo` to the constructor so it reserves space for the text.
+Use `#section-slide(photo: pic)[Title]` in place of `= Title` for one illustrated divider.
+Content slides and dividers default to `"right-panel"` and also accept `"left-panel"`.
+Content slides additionally support `"top-banner"`, `"bottom-banner"` and `"full-bleed"`.
+Use `decoration: none` on a content slide to remove the header cubes or `columns: 2` on a long outline.
+Set `slides: (decoration: none)` or `outlines: (columns: 2)` on `ceanema.with` for deck-wide defaults.
+Check contrast over photographs and adjust `event-color` for footer text or `title-color` for a banner title if needed.
+
+For a [masked photograph](https://dssgabriel.github.io/ceanema/graphics.html#photographic-masks), pass the original image to `cea-photo`.
+Leave both dimensions automatic to fit the available space, or set one to keep the layout’s proportions.
+Check the rendered crop and adjust `focal-point` to keep the subject visible.
+For meaningful photographs, supply `alt` on the image describing the visible subject after cropping.
+Ask the author which detail matters if the photograph has several possible subjects.
+
 ## Choose the slide structure
 
 | Intent | CEAnema idiom |
@@ -83,6 +97,7 @@ Keep reusable plot functions and data separate from presentation content.
 | Present a point | `== Heading` opens a content slide with that header. |
 | Add a subtitle | `=== Heading` sets a bold, unnumbered subtitle on the current slide. |
 | Put evidence beside an explanation | Use an explicit `#slide` with a `composer` and one body per column. |
+| Quote a source | Use `#quote-slide(attribution: [Source])[...]` with the supplied wording and attribution. |
 | Reveal a step | Put `#pause` between blocks that belong to one logical slide. |
 | Close the talk | `#end-slide()` displays the contact block. Use `thanks: none` or `questions: none` to omit a message. |
 | Keep backup slides out of the main total | Place `#show: appendix` immediately before the backup slides. |

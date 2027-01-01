@@ -20,6 +20,23 @@ The logo, type sizes and margins do not all scale together.
 Content slides use 16pt body text and 18pt bold subtitles.
 The body starts 90pt below the top edge, with 45pt on either side and 60pt reserved at the bottom.
 
+## Default slide layouts
+
+By default, content slides have red cubes in the header and the outline has one column.
+Set `slides` and `outlines` on the theme to change these defaults throughout a deck.
+
+```typst
+#show: ceanema.with(
+  slides: (decoration: none),
+  outlines: (columns: 2),
+)
+```
+
+The `slides` setting applies to both `==` headings and explicit `slide` calls.
+Use `#slide(decoration: "header")[...]` to restore the cubes on a single content slide.
+Use `#outline-slide(columns: 1)` to override the column count for a particular outline.
+[Photographic layouts](slides.md#slide-variants) replace the decorative patterns automatically.
+
 ## Language and dates
 
 The theme supplies these labels.
