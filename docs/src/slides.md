@@ -34,6 +34,7 @@ Use headings for ordinary sections and content slides.
 To remove distractions around a figure, use `#slide(title: [Results], decoration: none)[...]`.
 This removes the decorative cubes and leaves the body margins and footer unchanged.
 You can also [set defaults across the deck](configuration.md#default-slide-layouts).
+For an outline, divider or quotation, use a [colour scheme](configuration.md#colour-schemes) to coordinate the background, lettering, decorative cubes and logo.
 
 | Slide | Standard decoration | Photographic layout |
 | --- | --- | --- |
@@ -81,9 +82,9 @@ Omit the body for an uninterrupted image or supply content to place directly ove
 
 Use `quote-slide` for a short quotation with optional attribution.
 The theme adds quotation marks and right-aligns the attribution below the text.
-Quotation marks use the theme accent colour unless the background uses the same colour, in which case they follow the text.
+The quotation marks use the scheme’s accent colour unless it matches the background, in which case they follow the text.
 A photograph gets a translucent black overlay to improve contrast.
-For a solid background, omit `photo` and choose the background and text colours together.
+For a solid background, omit `photo` and choose a scheme.
 
 ```typst
 #quote-slide(photo: image("particles.jpg"), attribution: [Richard Feynman])[

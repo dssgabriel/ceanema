@@ -12,6 +12,8 @@ ceanema(
   lang: "en",
   slides: (:),
   outlines: (:),
+  sections: (:),
+  quotes: (:),
   text-font: "Poppins",
   math-font: "Libertinus Math",
   code-font: "Geist Mono",
@@ -32,6 +34,9 @@ Use `utils.merge-dicts(...)` from Touying to combine configurations.
 
 See [slide variants](slides.md#slide-variants) for the layouts available to each constructor.
 Pass an unsized `image` as `photo` and use the same `focal-point` coordinates as [cea-photo](#cea-photo).
+
+Only `outline-slide`, `section-slide` and `quote-slide` accept `scheme`.
+Use `auto` to inherit the corresponding [theme default](configuration.md#colour-schemes) or select `"white"`, `"red"`, `"black"` or `"blue"` for one slide.
 
 ### slide
 
@@ -58,11 +63,12 @@ slide(title: auto, title-color: auto, decoration: auto, variant: auto, photo: no
 ### quote-slide
 
 ```typst
-quote-slide(attribution: none, photo: none, focal-point: (50%, 50%),
+quote-slide(attribution: none, scheme: auto, photo: none, focal-point: (50%, 50%),
             background: auto, color: auto, config: (:), body)
 ```
 
 The default is dark text on white.
+For a solid background, `background` and `color` override the scheme’s background and text colours.
 With a photograph, `color` defaults to white and `background` sets the overlay colour, black at 40% opacity by default.
 Use `background: none` to leave the photograph unshaded.
 The CEA logo sits directly on the background.
@@ -82,7 +88,7 @@ Set `event-color: cea-black` for a light photograph.
 ### section-slide
 
 ```typst
-section-slide(title, config: (:), variant: auto, photo: none, focal-point: (50%, 50%))
+section-slide(title, config: (:), scheme: auto, variant: auto, photo: none, focal-point: (50%, 50%))
 ```
 
 Start a numbered section with a customized divider.
@@ -92,7 +98,7 @@ With a photograph, choose `"right-panel"` (default) or `"left-panel"`.
 ### outline-slide
 
 ```typst
-outline-slide(title: auto, config: (:), columns: auto)
+outline-slide(title: auto, config: (:), columns: auto, scheme: auto)
 ```
 
 List top-level sections in one or two columns.
