@@ -109,8 +109,9 @@
     photo-layer("full", photo, focal-point, shade: fill, logo: style.logo)
     set text(fill: ink)
     set par(leading: 0.4em)
-    let mark = if fill == style.primary { smartquote() } else {
-      text(fill: style.primary, size: 1.2em, smartquote())
+    let mark-color = style.at("marks", default: style.primary)
+    let mark = if fill == mark-color { smartquote() } else {
+      text(fill: mark-color, size: 1.2em, smartquote())
     }
     align(horizon, grid(columns: (auto,), row-gutter: 24pt,
       text(size: 36pt, weight: "bold", quote(quotes: false, mark + body + mark)),

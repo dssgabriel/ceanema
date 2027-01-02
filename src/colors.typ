@@ -40,7 +40,7 @@
 // Named schemes apply to a single slide. Keep Touying colour overrides on white.
 #let schemes = (
   white: (logo: "standard"),
-  red: (background: cea-red, text: cea-white, primary: cea-white, logo: "inverted"),
+  red: (background: cea-red, text: cea-white, primary: cea-white, marks: cea-black, logo: "inverted"),
   black: (background: cea-black, text: cea-white, primary: cea-red, counter: cea-white, logo: "standard"),
   blue: (background: cea-blue.dark, text: cea-white, primary: cea-white, logo: "inverted"),
 )

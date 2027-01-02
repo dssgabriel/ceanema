@@ -82,7 +82,8 @@ Omit the body for an uninterrupted image or supply content to place directly ove
 
 Use `quote-slide` for a short quotation with optional attribution.
 The theme adds quotation marks and right-aligns the attribution below the text.
-The quotation marks use the scheme’s accent colour unless it matches the background, in which case they follow the text.
+Quotation marks are black on red, white on blue and red on white or black.
+If a custom background matches the quotation marks, they inherit the text colour.
 A photograph gets a translucent black overlay to improve contrast.
 For a solid background, omit `photo` and choose a scheme.
 
