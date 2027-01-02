@@ -2,11 +2,18 @@
 #import "@local/ceanema:0.3.0": *
 
 #show: ceanema.with(
-  config-info(title: [Heat diffusion], author: [Alex Martin]),
+  config-info(
+    title: [Heat diffusion],
+    authors: ((
+      name: "Alex Martin",
+      affiliations: ("CEA",),
+      email: "alex.martin@example.org",
+    ),),
+  ),
 )
 
 #title-slide()
 
-== After the heater switches off
+// Add your slides here.
 
-Heat flows from warmer regions to cooler ones.
+#end-slide()

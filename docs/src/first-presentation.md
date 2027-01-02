@@ -1,7 +1,7 @@
 # A first presentation
 
-The [starter template](getting-started.md#start-with-the-template) presents a numerical simulation of a cooling metal rod.
-If the centre starts 100 °C above room temperature, how long will it take to reach 50 °C above room temperature?
+The [starter template](getting-started.md#start-with-the-template) shows how heat diffuses through a metal rod.
+If the centre starts 100 °C above room temperature, how long does it take for that difference to halve?
 
 Open `my-talk/main.typ` with `typst watch` running.
 The excerpts below follow the file from top to bottom, so you can edit each slide and see the result as you save.
@@ -9,7 +9,8 @@ The excerpts below follow the file from top to bottom, so you can edit each slid
 ## Set the title and author
 
 Replace the sample details in `config-info` and keep `short-title` brief enough to fit in the footer.
-Replace 4 January 2027 with your event date or use `datetime.today()` for the compilation date.
+Set `date` to the date of your event or use `datetime.today()` for the compilation date.
+
 Uncomment `lang: "fr",` to switch the built-in labels to French.
 
 ```typst
@@ -43,7 +44,7 @@ Rename this section and watch its entry change in the outline.
 ## Ask a question
 
 Start a content slide with `==`.
-Here, a short list sets out the assumptions and `*halve*` puts the quantity of interest in bold.
+Here, a short list sets out the assumptions, and `*halve*` puts the key word in bold.
 
 ```typst
 {{#include ../../template/main.typ:27:35}}
