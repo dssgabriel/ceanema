@@ -16,7 +16,7 @@ typst init @local/ceanema:0.3.0 my-talk
 cd my-talk
 ```
 
-Replace the template's sample authors, affiliations, contact details, event, date, headings and filler text.
+Replace the template's sample author, affiliation, contact details, event, date and heat diffusion example.
 Omit optional fields that the author has not supplied.
 If the package is missing, see the [installation guide](https://dssgabriel.github.io/ceanema/getting-started.html).
 Check available families with `typst fonts` before diagnosing layout differences.

@@ -12,5 +12,5 @@ unzip -qo fonts/poppins.zip '*.otf' '*/Poppins-Regular.ttf' -x '*/Poppins-Regula
 unzip -qo fonts/geist-mono.zip '*.otf' -d "$TYPST_FONT_PATHS"
 unzip -qo fonts/libertinus-math.zip '*.otf' -d "$TYPST_FONT_PATHS"
 
-# Freeze datetime.today() in the starter deck at noon UTC on 2026-12-18.
+# Freeze the build timestamp at noon UTC on 2026-12-18 for reproducible output.
 export TZ=UTC SOURCE_DATE_EPOCH=1797595200
