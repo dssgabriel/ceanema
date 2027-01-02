@@ -73,6 +73,10 @@ Keep reusable plot functions and data separate from presentation content.
 - Use `extra-logos` in `config-info` for supplied partner artwork on both covers.
   Keep the theme's CEA logo in place.
 - Keep `cea-red` as the theme accent and follow the [logo usage rules](https://dssgabriel.github.io/ceanema/graphics.html#cea-logo).
+- Only outlines, section dividers and quotations accept a [colour scheme](https://dssgabriel.github.io/ceanema/configuration.html#colour-schemes).
+  Use `"white"` by default, or `"red"`, `"black"` or `"blue"` when requested.
+  Set `scheme` in `outlines`, `sections` or `quotes` for the whole deck or on the corresponding constructor for one slide.
+  Omit `scheme` on photographic slides.
 
 For a [photographic slide](https://dssgabriel.github.io/ceanema/slides.html#slide-variants), pass the original image as `photo` to the constructor so it reserves space for the text.
 Use `#section-slide(photo: pic)[Title]` in place of `= Title` for one illustrated divider.

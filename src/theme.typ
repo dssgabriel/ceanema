@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": (
   config-colors, config-common, config-page, config-store, touying-slides, utils,
 )
-#import "colors.typ": color-palette
+#import "colors.typ": color-palette, check-scheme
 #import "slides.typ": slide, new-section-slide
 
 #let locales = (
@@ -26,6 +26,8 @@
   lang: "en",
   slides: (:),
   outlines: (:),
+  sections: (:),
+  quotes: (:),
   text-font: "Poppins",
   math-font: "Libertinus Math",
   code-font: "Geist Mono",
@@ -33,7 +35,9 @@
   body
 ) = {
   assert(slides.keys().all(k => k == "decoration"), message: "Only decoration is supported in slides.")
-  assert(outlines.keys().all(k => k == "columns"), message: "Only columns is supported in outlines.")
+  assert(outlines.keys().all(k => k in ("columns", "scheme")), message: "Expected columns or scheme in outlines.")
+  assert(sections.keys().all(k => k == "scheme"), message: "Expected scheme in sections.")
+  assert(quotes.keys().all(k => k == "scheme"), message: "Expected scheme in quotes.")
   let decoration = slides.at("decoration", default: "header")
   let columns = outlines.at("columns", default: 1)
   assert(decoration in ("header", none), message: "Expected decoration to be \"header\" or none.")
@@ -46,6 +50,9 @@
     title: none,
     slide-decoration: decoration,
     outline-columns: columns,
+    outline-scheme: check-scheme(outlines.at("scheme", default: "white")),
+    section-scheme: check-scheme(sections.at("scheme", default: "white")),
+    quote-scheme: check-scheme(quotes.at("scheme", default: "white")),
     locale: locale,
     page-overrides: overrides.at("page", default: (:)),
   )

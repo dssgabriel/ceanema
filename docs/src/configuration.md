@@ -37,6 +37,30 @@ Use `#slide(decoration: "header")[...]` to restore the cubes on a single content
 Use `#outline-slide(columns: 1)` to override the column count for a particular outline.
 [Photographic layouts](slides.md#slide-variants) replace the decorative patterns automatically.
 
+## Colour schemes
+
+Outlines, section dividers and quotations each have their own colour scheme.
+Choose `"white"` (the default), `"red"`, `"black"` or `"blue"` (CEA dark blue).
+Title, content and closing slides keep their white backgrounds.
+
+The following deck uses a blue outline, red dividers and a black quotation slide.
+The local `scheme: "white"` applies only to Midday.
+Sunset returns to the red section default.
+
+```typst
+{{#include ../examples/schemes.typ}}
+```
+
+![Blue outline with two columns](generated/schemes-1.svg)
+
+![Red section divider for Sunrise](generated/schemes-2.svg)
+
+![Field notes on a black quotation slide](generated/schemes-3.svg)
+
+Photographic dividers and quotations ignore inherited schemes.
+Omit `scheme` or use `scheme: "white"` when passing a photograph.
+An explicit nonwhite scheme with a photograph raises a compilation error.
+
 ## Language and dates
 
 The theme supplies these labels.
