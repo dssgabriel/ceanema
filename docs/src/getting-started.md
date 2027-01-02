@@ -3,7 +3,7 @@
 **CEAnema** is an unofficial [Touying](https://typst.app/universe/package/touying/) theme for presentations in the visual style of the [CEA](https://www.cea.fr/).
 CEA does not endorse this package.
 
-![The heat diffusion example with the red CEA logo, title and author](generated/quickstart-1.svg)
+![Title slide for Heat diffusion in a metal rod](generated/starter-1.svg)
 
 ## Install from source
 
@@ -54,6 +54,8 @@ typst watch my-talk/main.typ
 ```
 
 The version after the colon comes from the package’s `typst.toml`.
+
+Open `my-talk/main.typ` and follow [A first presentation](first-presentation.md) to adapt the nine-slide example to your own talk.
 
 ## Start with a blank file
 

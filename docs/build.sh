@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 source .github/scripts/typst-env.sh
 
 mkdir -p "$work/generated"
+typst compile --ignore-system-fonts template/main.typ "$work/generated/starter-{p}.svg"
 for file in docs/examples/*.typ; do
     name=$(basename "$file" .typ)
     typst compile --ignore-system-fonts "$file" "$work/generated/$name-{p}.svg"

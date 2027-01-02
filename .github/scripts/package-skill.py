@@ -10,8 +10,12 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / "skills/ceanema"
 DOCS = ROOT / "docs"
-CHAPTERS = ("getting-started", "configuration", "metadata", "slides", "graphics", "reference")
+CHAPTERS = (
+    "getting-started", "first-presentation", "configuration", "metadata",
+    "slides", "graphics", "reference",
+)
 INCLUDE = re.compile(r"{{#include \.\./examples/([\w-]+\.typ)}}")
+EXCERPT = re.compile(r"{{#include \.\./\.\./template/main\.typ:(\d+):(\d+)}}")
 PREVIEW = re.compile(r"^!\[.*?\]\(generated/[^)]+\.svg\)\n\n?", re.MULTILINE)
 MANUAL = re.compile(r"\(https://dssgabriel\.github\.io/ceanema/([\w-]+)\.html\)")
 
@@ -29,12 +33,26 @@ def collect(version):
         files[f"examples/{name}"] = example
         return example.decode().rstrip()
 
+    template = (ROOT / "template/main.typ").read_text(encoding="utf-8").splitlines()
+    excerpts = []
+
+    def excerpt(match):
+        start, end = map(int, match.groups())
+        lines = template[start - 1:end]
+        excerpts.extend(lines)
+        return "\n".join(lines)
+
     for chapter in CHAPTERS:
         text = (DOCS / "src" / f"{chapter}.md").read_text(encoding="utf-8")
         text = INCLUDE.sub(include, PREVIEW.sub("", text))
+        text = EXCERPT.sub(excerpt, text)
         if "{{#" in text or "](generated/" in text:
             raise ValueError(f"{chapter}.md: unresolved mdBook directive or preview")
         files[f"references/api/{chapter}.md"] = text.encode()
+
+    # The walkthrough covers the whole starter, omitting blank lines between slides.
+    if [line for line in excerpts if line] != [line for line in template if line]:
+        raise ValueError("first-presentation.md: update the template excerpt ranges")
 
     for name, data in files.items():
         text = data.decode()
